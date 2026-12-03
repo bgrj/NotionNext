@@ -5,15 +5,14 @@ import Image from 'next/image'
 import SmartLink from '@/components/SmartLink'
 import { useClerkSession } from '@/components/ClerkSession'
 import { authHref } from '@/lib/beings/authNavigation'
-import { filterEvents } from '@/apps/wuzai/miniprogram/common/activities'
+import { filterEvents } from '@/lib/activity-rules/activities'
 import { activityRequest } from './client'
 import ActivityDetail from './ActivityDetail'
 import ActivityForm from './ActivityForm'
 import Presence from './Presence'
 import PhilosophyNav from './PhilosophyNav'
-import PublicWritings from './PublicWritings'
 import LocationPicker from './LocationPicker'
-import { localTime, timezone } from '@/apps/wuzai/miniprogram/common/global'
+import { localTime, timezone } from '@/lib/activity-rules/global'
 import styles from './activities.module.css'
 
 export default function ActivityHub({
@@ -415,7 +414,6 @@ export default function ActivityHub({
               {busy ? t('读取中…') : t('继续查看活动')}
             </button>
           )}
-          <PublicWritings />
           <details className={styles.howTo}>
             <summary>{t('如何参与')}</summary>
             <div className={styles.howItWorks}>

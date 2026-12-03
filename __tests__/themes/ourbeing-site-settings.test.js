@@ -180,6 +180,7 @@ test('Notion public menus appear without unpublished or all-category archive lin
   const menu = [
     { title: '首页', href: '/', status: 'Published' },
     { title: '意见反馈', href: '/feedback', status: 'Published' },
+    { title: '小程序后台', href: '/our-beings/feedback-admin', status: 'Published' },
     { title: '后台', href: '/private', status: 'Invisible' },
     { title: '草稿', href: '/draft', status: 'Draft' },
     {
@@ -192,8 +193,7 @@ test('Notion public menus appear without unpublished or all-category archive lin
   ]
   expect(settingsMenu(menu, ['dao']).map(x => x.title)).toEqual([
     '首页',
-    '意见反馈',
-    'ourbeing小程序后台管理'
+    '意见反馈'
   ])
   render(<SiteSettings customMenu={menu} />)
   open()
@@ -201,8 +201,8 @@ test('Notion public menus appear without unpublished or all-category archive lin
     screen.getByRole('navigation', { name: '网站介绍' })
   ).toHaveTextContent('意见反馈')
   expect(
-    screen.getByRole('link', { name: 'ourbeing小程序后台管理' })
-  ).toHaveAttribute('href', '/our-beings/feedback-admin')
+    screen.queryByRole('link', { name: '小程序后台' })
+  ).toBeNull()
   expect(screen.queryByRole('link', { name: '后台' })).toBeNull()
 })
 

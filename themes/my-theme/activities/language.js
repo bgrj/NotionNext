@@ -6,7 +6,7 @@ import {
   useMemo,
   useState
 } from 'react'
-import { language, translate } from '@/apps/wuzai/miniprogram/common/i18n'
+import { language, translate } from '@/lib/activity-rules/i18n'
 import styles from './being-surface.module.css'
 const Context = createContext({
   locale: 'zh',

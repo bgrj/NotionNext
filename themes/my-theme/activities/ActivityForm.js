@@ -2,12 +2,12 @@ import { useActivityLanguage } from './language'
 import { useState } from 'react'
 import styles from './activities.module.css'
 import LocationPicker from './LocationPicker'
-import { isArea } from '@/apps/wuzai/miniprogram/common/places'
+import { isArea } from '@/lib/activity-rules/places'
 import {
   localTime as formatLocal,
   timezone,
   toInstant
-} from '@/apps/wuzai/miniprogram/common/global'
+} from '@/lib/activity-rules/global'
 
 const localTime = (value) =>
   value ? formatLocal(value, '-').replace(' ', 'T') : ''

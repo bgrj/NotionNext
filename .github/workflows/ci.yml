@@ -1,11 +1,11 @@
-# PR / main 基础质量门禁：减轻维护者手工验证，仅 Founder 需关注高影响路径 Review
+# 网站分支的质量门禁
 name: CI
 
 on:
   pull_request:
-    branches: [main, ourbeings.com]
+    branches: [ourbeings.com]
   push:
-    branches: [main, ourbeings.com]
+    branches: [ourbeings.com]
 
 permissions:
   contents: read

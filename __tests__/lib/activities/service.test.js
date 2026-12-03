@@ -3,7 +3,7 @@ import {
   eventStatus,
   formatTime,
   normalizeInput
-} from '@/apps/wuzai/miniprogram/common/activities'
+} from '@/lib/activity-rules/activities'
 
 const NOW = Date.parse('2030-01-01T00:00:00Z')
 const host = { id: 'clerk:host', name: '发起人', platform: 'web' }

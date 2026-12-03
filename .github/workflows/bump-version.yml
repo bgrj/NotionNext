@@ -1,7 +1,7 @@
-# 每次向 main 推送（含合并 PR）后，自动将 package.json 最后一位小版本 +1。
+# 每次向 ourbeings.com 推送（含合并 PR）后，自动将 package.json 最后一位小版本 +1。
 # 自动提交信息含 [skip-version]，避免无限循环。发正式版或大版本时请人工改版本号后再合并。
 
-name: Bump package version on main
+name: Bump package version on ourbeings.com
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bump-package-version-main
+  group: bump-package-version-site
   cancel-in-progress: false
 
 jobs:
@@ -51,5 +51,5 @@ jobs:
           {
             echo "Version bump branch pushed: \`${BRANCH}\`"
             echo ""
-            echo "Create a pull request from \`${BRANCH}\` to \`main\` to publish version ${{ steps.bump.outputs.version }}."
+            echo "Create a pull request from \`${BRANCH}\` to \`ourbeings.com\` to publish version ${{ steps.bump.outputs.version }}."
           } >> "$GITHUB_STEP_SUMMARY"

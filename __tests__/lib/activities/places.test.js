@@ -5,7 +5,7 @@ import {
   photonPlace,
   mapLinks,
   wechatPoint
-} from '@/apps/wuzai/miniprogram/common/places'
+} from '@/lib/activity-rules/places'
 
 const feature = {
   geometry: { type: 'Point', coordinates: [120.8355975, 31.1317907] },

@@ -4,14 +4,13 @@ import {
   limitActivityRequest,
   resolveActivityActor
 } from '@/lib/activities/identity'
-import { fail } from '@/apps/wuzai/miniprogram/common/activities'
+import { fail } from '@/lib/activity-rules/activities'
 import { activityPresence } from '@/lib/activities/presence'
-import { activityWritings } from '@/lib/activities/writings'
 import { searchPlaces } from '@/lib/activities/places'
 import {
   demoEvents,
   getDemoEvent
-} from '@/apps/wuzai/miniprogram/common/demo-events'
+} from '@/lib/activity-rules/demo-events'
 
 // Full activity fields plus map hierarchy can exceed 16 KB in UTF-8.
 export const config = { api: { bodyParser: { sizeLimit: '32kb' } } }
@@ -21,8 +20,6 @@ const READS = [
   'mine',
   'messages',
   'presenceStats',
-  'writings',
-  'publicWritings',
   'locations'
 ]
 const WRITES = [
@@ -34,8 +31,7 @@ const WRITES = [
   'cancelEvent',
   'announce',
   'message',
-  'presence',
-  'saveWriting'
+  'presence'
 ]
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'private, no-store')
@@ -65,7 +61,7 @@ export default async function handler(req, res) {
         fail('invalid_origin', '请从本站提交操作。', 403)
     }
     const redis = activityRedis()
-    const actor = await resolveActivityActor(req, redis)
+    const actor = await resolveActivityActor(req)
     await limitActivityRequest(redis, actor, req)
     const service = createActivityService(redisActivityStore(redis))
     const demo = getDemoEvent(input.id)
@@ -74,8 +70,6 @@ export default async function handler(req, res) {
     let result
     if (demo) result = { event: demo }
     else if (action === 'locations') result = await searchPlaces(redis, input)
-    else if (['writings', 'publicWritings', 'saveWriting'].includes(action))
-      result = await activityWritings(redis, action, input, actor)
     else if (['presence', 'presenceStats'].includes(action))
       result = await activityPresence(redis, action, input, actor, service)
     else result = await service(action, input, actor)

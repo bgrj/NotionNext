@@ -4,14 +4,14 @@ import {
   canonicalCity,
   cityLabel,
   toInstant
-} from '@/apps/wuzai/miniprogram/common/global'
+} from '@/lib/activity-rules/global'
 import {
   normalizeInput,
   publicEvent,
   eventStatus,
   filterEvents
-} from '@/apps/wuzai/miniprogram/common/activities'
-import { demoEvents } from '@/apps/wuzai/miniprogram/common/demo-events'
+} from '@/lib/activity-rules/activities'
+import { demoEvents } from '@/lib/activity-rules/demo-events'
 
 const now = Date.parse('2026-11-24T13:00:00Z')
 const base = {

@@ -20,6 +20,7 @@ export function settingsMenu(menu, openSections) {
         }
         if (url.username || url.password) continue
         const path = url.pathname
+        if (/^\/our-beings\/feedback-(?:admin|scan)\/?$/.test(path)) continue
         const aggregate = /^\/(archive|category|tag|search)(\/|$)/.test(path)
         if (!seen.has(href) && (!aggregate || openSections.length === 4)) {
           result.push({
@@ -33,12 +34,5 @@ export function settingsMenu(menu, openSections) {
     }
   }
   visit(menu)
-  const adminHref = '/our-beings/feedback-admin'
-  if (!seen.has(adminHref)) {
-    result.push({
-      href: adminHref,
-      title: 'ourbeing小程序后台管理'
-    })
-  }
   return result.filter(item => item.title)
 }

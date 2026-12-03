@@ -3,7 +3,7 @@ import { useState } from 'react'
 import {
   localTime as formatTime,
   timezone
-} from '@/apps/wuzai/miniprogram/common/global'
+} from '@/lib/activity-rules/global'
 import ActivityConversation from './ActivityConversation'
 import DestinationMap from './DestinationMap'
 import styles from './activities.module.css'

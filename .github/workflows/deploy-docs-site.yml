@@ -6,7 +6,7 @@ name: Deploy docs site (VitePress)
 on:
   push:
     branches:
-      - main
+      - ourbeings.com
     paths:
       - 'docs/**'
       - '.vitepress/**'

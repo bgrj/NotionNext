@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import {
   localTime as formatTime,
   timezone
-} from '@/apps/wuzai/miniprogram/common/global'
+} from '@/lib/activity-rules/global'
 import { activityRequest } from './client'
 import styles from './activities.module.css'
 

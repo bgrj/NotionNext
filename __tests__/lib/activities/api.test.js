@@ -5,7 +5,7 @@ import {
   limitActivityRequest
 } from '@/lib/activities/identity'
 import { createActivityService } from '@/lib/activities/service'
-import { demoEvents } from '@/apps/wuzai/miniprogram/common/demo-events'
+import { demoEvents } from '@/lib/activity-rules/demo-events'
 import { searchPlaces } from '@/lib/activities/places'
 jest.mock('@/lib/activities/places', () => ({ searchPlaces: jest.fn() }))
 jest.mock('@/lib/activities/redisStore', () => ({

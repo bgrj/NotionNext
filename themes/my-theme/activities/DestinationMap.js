@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { mapLinks, isArea } from '@/apps/wuzai/miniprogram/common/places'
+import { mapLinks, isArea } from '@/lib/activity-rules/places'
 import { useActivityLanguage } from './language'
 import styles from './places.module.css'
 
