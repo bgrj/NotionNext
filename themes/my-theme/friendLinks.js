@@ -10,7 +10,8 @@ export const FOOTER_FRIEND_LINKS = [
   {
     name: '翻转电台',
     url: 'https://open.spotify.com/show/6O2YwvuGpP2y17SpC8MM5s'
-  }
+  },
+  { name: 'BankNav', url: 'https://www.banknav.com/#term-70-219' }
 ]
 
 const C = {
@@ -405,6 +406,7 @@ export const FRIEND_LINK_SECTIONS = [
         title: '综合入口',
         items: [
           L('DAC导航', 'https://dacdh.top/', '校园导航原站', 'dacdh.top', C.clay, 3, ['info']),
+          L('BankNav', 'https://www.banknav.com/#term-70-219', '海外银行卡、eSIM 与跨境网址导航', 'banknav.com', C.slate, 4, ['info']),
           L('TBox 宝盒', 'https://www.tboxn.com/', '实用宝藏软件与精选优质网站导航平台', 'tboxn.com', C.moss, 4, ['tool', 'navigation']),
           L('百科在线', 'https://h.bkzx.cn/', '电子书资源与综合资讯导航平台', 'bkzx.cn', C.slate, 3, ['tool', 'book']),
           L('Dac AI助手导航', 'https://ai.dacdh.top/', 'DAC 的 AI 入口', 'ai.dacdh.top', C.plum, 2, []),
