@@ -18,8 +18,11 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: BLOG.BUNDLE_ANALYZER
 })
 
-// 扫描项目 /themes下的目录名
-const themes = scanSubdirectories(path.resolve(__dirname, 'themes'))
+// 只把本站开放的主题加入运行时列表。
+const unpublishedThemes = new Set(['editorial', 'tangly'])
+const themes = scanSubdirectories(path.resolve(__dirname, 'themes')).filter(
+  theme => !unpublishedThemes.has(theme)
+)
 // 检测用户开启的多语言
 const locales = (function () {
   // 根据BLOG_NOTION_PAGE_ID 检查支持多少种语言数据.
